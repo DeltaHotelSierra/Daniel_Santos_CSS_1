@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<!-- Head -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laurea University Application</title>
+    <link rel="stylesheet" href="styles.css"> <!-- Link to external CSS -->
+</head>
+
+
+<!-- Header And Nav -->
+<body>
+    <header>
+        <h1>Laurea University Of Applied Sciences</h1><br>
+        <nav id="nav" class="menu">
+            <a class="nav-link" href="#section">Application Form</a>
+            <a class="nav-link" href="#quote">Quote</a>
+            <a class="nav-link" href="#laureamedia">Laurea Media</a>
+            <a class="nav-link" href="https://www.laurea.fi/en/" target="_blank">Offical Laurea Site</a>
+        </nav>
+    </header>
+
+<!-- Section / Form -->
+    <section id="formtitle" class="form-title">
+        <h2>Student Assisted Job Application</h2> 
+
+
+
+    <section id="form" class="form-section">
+        <form action="/submit" autocomplete="on">
+                <br><br>
+            <label for="fullname">Full Name: </label>
+            <input id="fullname" type="text" aria-required="true" aria-invalid="false" placeholder="Your Name" min="4" max="100"
+                autocomplete="fullname" required pattern="[A-Za-z\s]{4,}"><br><br>
+
+
+
+            <label for="email">Email: </label>
+            <input type="email" id="email" name="email" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+                placeholder="you@student.laurea.fi" min="7" max="500" required><br><br>
+
+
+
+            <label for="password">Password: </label>
+            <input type="password" name="password" id="password" aria-required="true" placeholder="password123"
+                pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,20}" required><br><br>
+
+
+
+            <label for="yearsofexperience">Years Of Experience: </label>
+            <input type="number" id="yearsofexperience" name="yearsofexperience" min="1" max="4" step="1" required><br><br>
+
+
+
+            <label for="salary-slider">Expected Salary: </label>
+            <input type="range" id="salary-slider" min="0" max="80000" value="0" step="1000"
+                aria-label="Expected Salary" required>
+            <span id="slider-value" style="margin-left: 10px;">Value:</span><br><br>
+            <script>
+                const slider = document.getElementById("salary-slider");
+                const output = document.getElementById("slider-value");
+
+                function updateOutput() {
+                    const min = Number(slider.min) || 0;
+                    const max = Number(slider.max) || 100;
+                    const val = Number(slider.value);
+                    const percent = Math.round(((val - min) / (max - min)) * 100);
+
+                    output.textContent = "Gross Income Yearly: €" + val.toLocaleString();
+
+                    slider.style.background = `linear-gradient(90deg, #0099ff ${percent}%, #cfeffd ${percent}%)`;
+                }
+                slider.value = 0;
+                updateOutput();
+                slider.addEventListener("input", updateOutput);
+            </script>
+
+
+
+            <label for="jobpreference" id="jobpreference">Job Preference: </label><br>
+            <div class="job-preferences">
+                <label><input type="checkbox" name="jobpreference" value="remotework"> Remote Work</label><br>
+                <label><input type="checkbox" name="jobpreference" value="oncampus"> On Campus</label><br>
+                <label><input type="checkbox" name="jobpreference" value="parttime"> Part-Time</label>
+            </div><br><br>
+
+
+
+            <label for="jobtype">Job Type: </label><br>
+            <div class="job-type">
+                <label><input type="radio" name="jobtype" value="Student Assistant"> Student Assistant</label><br>
+                <label><input type="radio" name="jobtype" value="Internship"> Internship</label>
+            </div><br><br>
+
+
+
+            <label for="department">Department: </label>
+            <select id="department" name="department" required>
+                <option value="IT">Information Technology</option>
+                <option value="Business">Business Administration</option>
+                <option value="Health Care">Health Care</option>
+                <option value="Social Services">Social Services</option>
+            </select><br><br><br>
+
+
+
+            <label for="campuspreference">Campus Preference: </label>
+            <input type="text" name="campuspreference" id="campuspreference" list="campuses" aria-required="true"
+                placeholder="eg. Leppävaara" required>
+            <datalist id="campuses">
+                <option value="Leppävaara">
+                <option value="Tikkurila">
+                <option value="Otaniemi">
+                <option value="Porvoo">
+                <option value="Hyvinkää">
+                <option value="Lohja">
+            </datalist><br><br><br>
+
+
+            
+            <label for="motivationalletter">Motivational Letter: </label>
+            <textarea id="motivationalletter" name="motivationalletter" placeholder="Why do you want to work with us?"
+                rows="4" cols="40" required maxlength="1000"></textarea><br><br>
+
+
+
+            <label for="referralcode">Referral Code (disabled): </label>
+            <input type="text" id="referralcode" name="referralcode" placeholder="LAUREAREF123"
+                disabled></input><br><br>
+
+
+
+            <label for="applicationid">Application ID (readonly): </label>
+            <input type="text" id="applicationid" name="applicationid" value="LAU25APP" readonly><br><br>
+
+
+
+            <label for="submit" id="submit"></label>
+            <button type="submit" id="submit" aria-label="Submit Job Application">Submit Application</button><br><br>
+
+
+        </form>
+    </section><br>
+    </section>
+
+
+    <!-- checklist -->
+    <div class="checklist-title">
+        <h2>Application Checklist</h2>
+    </div>
+    <div class="checklist main-list">
+        <ul>
+            <li>Review and submit your application</li>
+            <li>Prepare your resume</li>
+            <li>Bring references</li>
+        </ul>
+    </div><br>
+
+
+    <!-- Quote / Article -->
+
+    <article id="quote" class="quote">
+        <blockquote cite="https://www.brainyquote.com/quotes/albert_einstein_121993">
+            "Life is like riding a bicycle. To keep your balance, you must keep moving." - Albert Einstein
+        </blockquote>
+    </article>
+
+    <!-- Laurea Media / Div -->
+    <section id="laureamedia" class="laureamedia">
+        <h2>Laurea Media</h2>
+        <div class="video">
+            <iframe width="800" height="500" src="https://www.youtube.com/embed/mUrN3RZRca8?si=ieuP-weIS72G_Gvq"
+            title="YouTube video player" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <iframe width="800" height="500" src="https://www.youtube.com/embed/l2BBMqr-bwE?si=0u52uE3CsQKtmS-v"
+            title="YouTube video player" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <iframe width="800" height="500" src="https://www.youtube.com/embed/YhV7ROJBfwU?si=69hYyn1_aOYHke_-"
+            title="YouTube video player" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div><br>
+
+        <a href="https://www.laurea.fi/en/" target="_blank">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftki.fi%2Fwp-content%2Fuploads%2Felementor%2Fthumbs%2Flaurea_logo-px680ctvbvwtq4y55rh7yfg1x1fw3f4y0uhe316zmw.png&f=1&nofb=1&ipt=e3bcfa715c6dbfebbb6c886b91661c3e17090d92d51f84c50e34c3896c11e442" alt="Official Laurea University Logo" title="Laurea Logo" width="500" height="150">
+        </a></a>
+
+        <p class="clicklogo">Click Logo to read more</p>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <p>&copy; 2025 Laurea University Of Applied Sciences. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
